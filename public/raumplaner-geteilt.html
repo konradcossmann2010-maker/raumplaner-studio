@@ -1186,7 +1186,7 @@ const PANAMA_CHECKLIST = [
 const FENSTERPLATZ_CHECKLIST = (pc => [
   KONRAD_CHECKLIST[0],
   pc('Bett:'),
-  'Schreibtisch an der oberen Wand, 40 cm von der Giebelwand: Das Fenster liegt links vom Bildschirm, das Tageslicht kommt von der Seite und spiegelt nicht. Brüstungshöhe messen und prüfen, ob der Fensterflügel über Tischplatte und linken Lautsprecher hinweg aufgeht; sonst den Tisch weiter zur Tür rücken (bis rund 200 cm rechte Tischkante bleibt die Tür frei).',
+  'Schreibtisch (FLEXISPOT 160 × 80 cm) an der oberen Wand, 40 cm von der Giebelwand: Das Fenster liegt links vom Bildschirm, das Tageslicht kommt von der Seite und spiegelt nicht. Die rechte Tischkante liegt bei 200 cm – bis dorthin bleibt die Ecktür frei, weiter zur Tür darf der Tisch nicht rücken. Brüstungshöhe messen und prüfen, ob der Fensterflügel über Tischplatte und linken Lautsprecher hinweg aufgeht; sonst den linken Lautsprecher näher zur Tischmitte stellen.',
   'Heizkörper unter dem Fenster: Das linke Tischende steht davor. Die 40 cm Abstand zur Giebelwand lassen, damit die Wärme aufsteigen kann.',
   'Rechte Wand ausmessen: Dielenschrank (80 cm), Highboard (75 cm) und Kommode (50 cm) stehen mit 2 cm Fugen als abgestufte Reihe vor dem Bett und beginnen 31 cm hinter der Türecke. Lichtschalter und Steckdose dort dürfen nicht hinter dem Dielenschrank verschwinden.',
   'Raumhöhe an der rechten Wand: Der Dielenschrank (180 cm) steht im hohen Bereich, das Highboard (110 cm) reicht bis kurz hinter den Beginn der Schräge. Kniestock und Neigung nachmessen.',
@@ -1938,6 +1938,10 @@ const PANAMA_ITEMS = [
 /* Schreibtisch mit matt schwarzer Platte (JC 16.11.2026): neben der Akazie kein zweiter Holzton. 140 cm, damit an der rechten Wand Luft zur Türecke bleibt. */
 const PANAMA_DESK = { key: 'schreibtisch', role: 'main', cat: 'Tisch', name: 'IKEA MITTZON Schreibtisch sitz/steh, elektrisch, schwarz gebeiztes Eschenfurnier/schwarz, 140x80 cm', retailer: 'IKEA Deutschland', url: 'https://www.ikea.com/de/de/p/mittzon-schreibtisch-sitz-steh-elektrisch-schwarz-gebeiztes-eschenfurnier-schwarz-s79528942/', price: 429, qty: 1, dims: { w: 140, d: 80, h: 75 }, color: '#1E1E1F',
   why: 'Matt schwarze Platte auf schwarzem Gestell: Neben der Akazie gibt es keinen zweiten Holzton mehr, Bildschirm und Technik treten zurück.', note: 'Echtholzfurnier, schwarz gebeizt: matt, aber Staub und Fingerabdrücke sieht man eher als auf Eiche. Die Größe 160x80 cm kostet 449 €, lässt an der rechten Wand aber kaum Luft zur Türecke.', checkedAt: '2026-11-16', img: 'https://www.ikea.com/de/de/images/products/mittzon-schreibtisch-sitz-steh-elektrisch-schwarz-gebeiztes-eschenfurnier-schwarz__1210942_pe909894_s5.jpg' };
+/* Wunschtisch vom 16.11.2026 (Link JC): FLEXISPOT 160 × 80 cm mit 2 Motoren, einteiliger Platte, Kabelmanagement und Memory-Funktion.
+   Steht im Vorschlag „Schreibtisch am Fenster“ an der oberen Wand von 40 bis 200 cm – bis dorthin bleibt die Ecktür frei. */
+const FLEXISPOT_DESK = { key: 'schreibtisch', short: 'FLEXISPOT', role: 'main', cat: 'Tisch', name: 'FLEXISPOT Schreibtisch höhenverstellbar, elektrisch, 2 Motoren, einteilige Tischplatte 160x80 cm, schwarz, Gestell schwarz, Kabelmanagement, Memory-Funktion', retailer: 'Amazon.de', url: 'https://www.amazon.de/dp/B09KNDR3RM', price: null, qty: 1, dims: { w: 160, d: 80, h: 75 }, color: '#1E1E1F',
+  why: 'Schwarze Platte auf schwarzem Gestell wie beim MITTZON, aber 160 cm breit: Platz für Monitor, Lautsprecher und Lampe. Steht neben dem Fenster, das Tageslicht kommt von links.', note: 'Preis war beim Abruf nicht auslesbar, bitte im Shop eintragen. Variante (Platten- und Gestellfarbe) vor dem Bestellen prüfen. Rechte Tischkante bei 200 cm: weiter zur Tür darf der Tisch nicht rücken.', checkedAt: '2026-11-30', img: null };
 /* Matratze passend zum Bestandsbett (Liegefläche laut JC 100 × 200 cm) */
 const panamaMattress = x => ({ ...x, name: 'Emma Original Matratze 100x200 cm (Hybrid, 25 cm, weißer Bezug)', url: 'https://www.emma-matratze.de/matratzen/emma-original-matratze/original/sku-EMAHE100200AAE/', price: 410.39, dims: { w: 100, d: 200, h: 25 },
   why: 'Hochwertige 5-Zonen-Hybridmatratze mit Taschenfedern und MemoryAdapt-Schaum, in 100 × 200 cm für Konrads vorhandenes Bett.', note: 'Angebotspreis beim Abruf (statt 719,99 €). Liegefläche und Einlegetiefe des Betts vor dem Bestellen nachmessen.', checkedAt: '2026-11-16' });
@@ -1960,10 +1964,10 @@ const PANAMA_DEKO = [
     items: [...base.items.flatMap(x => x.key === 'schrank' ? [PANAMA_ITEMS[0]] : x.key === 'matratze' ? [panamaMattress(x)] : x.key === 'schreibtisch' ? panamaDesk(x) : x.key === 'nachttisch' || x.key === 'regal' ? [] : x.key === 'lowboard' ? [PANAMA_ITEMS[4], PANAMA_ITEMS[2], PANAMA_ITEMS[3]] : [x]), ...PANAMA_DEKO] });
   // Eigener Vorschlag (Claude, 16.11.2026): Schreibtisch neben dem Fenster, alle hohen Möbel abgestuft an der rechten Wand, Highboard bleibt
   if (base) KONRAD_SETS.splice(i + 2, 0, { id: 'ind_panama_fenster', title: 'Industrial · PANAMA · Schreibtisch am Fenster', style: base.style, tier: base.tier, layout: 'fensterplatz', palette: base.palette,
-    summary: 'Schreibtisch mit matt schwarzer Platte an der oberen Wand neben dem Fenster (Tageslicht von der Seite), Dielenschrank, Highboard und Kommode abgestuft an der rechten Wand, Tür und Fenster frei. Konrads Bett bleibt an seinem Platz.', coherence: base.coherence,
-    items: [...base.items.flatMap(x => x.key === 'schrank' ? [PANAMA_ITEMS[0]] : x.key === 'matratze' ? [panamaMattress(x)] : x.key === 'schreibtisch' ? panamaDesk(x) : x.key === 'nachttisch' || x.key === 'regal' ? [] : x.key === 'lowboard' ? [PANAMA_ITEMS[4], ...PANAMA_ITEMS.slice(1, 4)] : [x]), ...PANAMA_DEKO] });
+    summary: 'FLEXISPOT-Schreibtisch 160 × 80 cm mit schwarzer Platte an der oberen Wand neben dem Fenster (Tageslicht von der Seite), Dielenschrank, Highboard und Kommode abgestuft an der rechten Wand, Tür und Fenster frei. Konrads Bett bleibt an seinem Platz.', coherence: base.coherence,
+    items: [...base.items.flatMap(x => x.key === 'schrank' ? [PANAMA_ITEMS[0]] : x.key === 'matratze' ? [panamaMattress(x)] : x.key === 'schreibtisch' ? [FLEXISPOT_DESK, { ...PANAMA_DESK, key: 'alt_schreibtisch', short: 'MITTZON 140', role: 'alternative' }] : x.key === 'nachttisch' || x.key === 'regal' ? [] : x.key === 'lowboard' ? [PANAMA_ITEMS[4], ...PANAMA_ITEMS.slice(1, 4)] : [x]), ...PANAMA_DEKO] });
 }
-const PANAMA_REV = 4;   // Stand der PANAMA-Vorschläge; ältere Räume werden beim Laden einmal nachgezogen
+const PANAMA_REV = 5;   // Stand der PANAMA-Vorschläge; ältere Räume werden beim Laden einmal nachgezogen (5: FLEXISPOT 160 × 80 am Fenster)
 const setName = s => s.title || s.style + ' · ' + s.tier;
 /* Rollenfreie Ergänzungen: geprüfte Produktseiten, Preisstand 19.11.2026. */
 const COLLECTION_PRODUCTS = [
@@ -4457,7 +4461,11 @@ window.addEventListener('beforeunload', () => { if (S.room && S.storage) DB.put(
     if (r.seed === 'konrad' && KONRAD_SETS.length && r.panamaRev !== PANAMA_REV) {
       // PANAMA-Räume auf den aktuellen Stand: entfallene Produkte (Highboard) gehen, neue Deko-Ideen kommen in den Plan; vorhandene Positionen, Gekauftes und eigene Möbel bleiben
       const set = KONRAD_SETS.find(x => x.id === r.activeSet);
-      if (set && set.layout) { try { await Promise.race([document.fonts.ready, new Promise(res => setTimeout(res, 1500))]); } catch {} applyKonradSet(r, set.id, true); S.storage && await DB.put(r); }
+      // Ab Stand 5 ist der Tisch am Fenster 160 statt 140 cm breit: Arbeitsplatz (Stuhl, Lautsprecher, Lampe, Lochplatte, Teppich) wird um den neuen Tisch neu gestellt, eigene Möbel bleiben
+      const desk5 = set && set.layout === 'fensterplatz' && (r.panamaRev || 0) < 5;
+      if (set && set.layout) { try { await Promise.race([document.fonts.ready, new Promise(res => setTimeout(res, 1500))]); } catch {} applyKonradSet(r, set.id, true);
+        if (desk5) layoutKonradSet(r, new Set(r.items.filter(i => i.bestand || !i.pkey || !['schreibtisch', 'stuhl', 'schreibtischlampe', 'lautsprecher', 'lautsprecher_staender', 'deko_lochplatte', 'teppich'].includes(i.pkey)).map(i => i.id)), 'fensterplatz');
+        S.storage && await DB.put(r); }
     }
     if (r.seed === 'konrad' && KONRAD_SETS.length && !r.sizeV1) {
       // Aufmaß 16.11.2026: Raum 350 × 453 cm statt 358 × 457,5 cm (nur Grundrisse, die noch die alten Maße haben). Möbel behalten den Abstand zur näheren Wand;
