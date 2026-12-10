@@ -1,4 +1,43 @@
-# FORKonrad: Lautsprecher am Schreibtisch und eine Excel-Falle
+# FORKonrad: Raumplaner
+
+Die neueste Runde zuerst.
+
+---
+
+# Runde 3: Alles an einem Ort und eine gefährliche PDF-Lücke geschlossen
+
+## Was war das Problem?
+
+Dein Wunsch: „Verbessere alles, was du für sinnvoll hältst.“ Beim Durchsehen fielen zwei Dinge auf:
+
+1. **Die Arbeit lag verstreut.** Der Pull Request mit Preiseingabe, Fehlermeldungen, CI und Lautsprecher-Abstand (Runde 1 und 2) war fertig und grün, aber nie gemergt. Daneben lag der Branch `flexispot-160-fensterplatz` mit dem FLEXISPOT-Schreibtisch am Fenster. `main` kannte beides nicht.
+2. **Eine Sicherheitslücke in pdf.js**, der Bibliothek, mit der der Raumplaner hochgeladene Hauspläne öffnet. Versionen 5.6.83 bis unter 6.2.108 können beim Öffnen einer präparierten PDF fremden Code ausführen (GitHub-Meldung GHSA-hq66-cqwq-w95j). Eingebaut war 5.7.284. Hauspläne kommen oft von außen: vom Makler, Architekten oder aus einer Immobilienanzeige.
+
+## Was sich geändert hat
+
+- **Ein Branch mit allem:** `claude/optimistic-hypatia-47vfwr` enthält den Pull Request (Runde 1 und 2) und den FLEXISPOT-Schreibtisch. Die beiden ließen sich ohne Konflikt zusammenführen.
+- **pdf.js 6.5.438** statt 5.7.284. Die Einbindung (Worker und Bilddecoder in der Offline-Datei eingebettet) lief ohne Codeänderung weiter.
+- **Test-Werkzeuge aktualisiert:** vitest 3 → 5 (kritische Meldungen im Test-Runner), wrangler/miniflare/ws per `npm audit fix`.
+
+Geprüft: TypeScript, 57 Unit-Tests, Build und alle 9 Browsertests, vor und nach dem Update, darunter der Hausplan-Import mit zweiseitiger PDF, eingescanntem JPEG2000-Plan und einer absichtlich kaputten PDF.
+
+## Was bewusst geblieben ist
+
+- **zod bleibt bei Version 3.** `npm audit` meldet dort, dass sehr große Listen beim Prüfen viel Speicher fressen können. Das trifft nur deinen eigenen, privaten Server, und nur, wenn jemand mit Zugang absichtlich riesige Daten schickt. Der Umstieg auf zod 4 hätte dagegen die deutschen Fehlermeldungen aus Runde 1 umgebaut (die Fehlerarten heißen dort anders). Kosten und Nutzen passen nicht.
+- **drizzle-kit** (nur für Datenbank-Migrationen auf deinem Rechner) zieht ein altes esbuild mit. Die vorgeschlagene „Lösung“ wäre ein Rückschritt auf drizzle-kit 0.18, also nein.
+
+## Was du daraus mitnehmen kannst
+
+- **`npm audit` sortieren, nicht abarbeiten.** Von 13 Meldungen war eine wirklich wichtig: die, bei der fremde Dateien (PDFs) auf deinen Code treffen. Die „kritischen“ betrafen den Test-Runner, der nur auf deinem Rechner und in der CI läuft. Frage bei jeder Meldung: Kommt ein Angreifer überhaupt an diese Stelle?
+- **Vor dem Update messen.** Ich habe alle Browsertests vorher laufen lassen. Wäre nach dem Update etwas rot gewesen, hätte ich gewusst, dass es am Update liegt und nicht schon vorher kaputt war (dieselbe Idee wie der Vergleichslauf in Runde 1).
+
+## Was du jetzt tun kannst
+
+- Den Branch `claude/optimistic-hypatia-47vfwr` nach `main` mergen (z. B. über einen Pull Request). Darin steckt alles, auch der alte Pull Request; den und die Branches `verbesserungen-preise-fehler-ci`, `flexispot-160-fensterplatz` und `ci-baseline-tmp` kannst du danach schließen bzw. löschen.
+
+---
+
+# Runde 2: Lautsprecher am Schreibtisch und eine Excel-Falle
 
 Diese Datei erklärt die kleine zweite Runde am Raumplaner. Die große erste Runde (Preiseingabe, verständliche Fehler, automatische Prüfungen) steht im Pull Request „Preiseingabe reparieren, verständliche Fehler, automatische Prüfungen (CI)“.
 
